@@ -76,24 +76,25 @@ def Añadir_libro():
     window1 = tk.Toplevel()
     window1.title('')
     window1.geometry('600x90')
+    window1.resizable(False, False)
     frame1 = tk.Frame(window1, width=325)
 
     frame1.pack(side=tk.LEFT, fill=tk.Y)
 
     label = ttk.Label(frame1, text='Titulo: ')
-    text= tk.Entry(frame1, width=40)
+    text1= tk.Entry(frame1, width=40)
     label.place(x=10, y=10)
-    text.place(x=80, y=10)
+    text1.place(x=80, y=10)
 
     label = ttk.Label(frame1, text='Autor: ')
-    text= tk.Entry(frame1, width=40)
+    text2= tk.Entry(frame1, width=40)
     label.place(x=10, y=35)
-    text.place(x=80, y=35)
+    text2.place(x=80, y=35)
 
     label = ttk.Label(frame1, text='Unidades: ')
-    text= tk.Entry(frame1, width=40)
+    text3= tk.Entry(frame1, width=40)
     label.place(x=10, y=60)
-    text.place(x=80, y=60)
+    text3.place(x=80, y=60)
 
     frame = tk.Frame(window1, bg='lightblue')
     frame.pack(padx=10, pady=10, side=tk.LEFT, fill=tk.BOTH, expand=True)
@@ -104,7 +105,13 @@ def Añadir_libro():
     cancelar = tk.Button(frame, text='Cancelar')
     cancelar.pack(side=tk.RIGHT, expand=True, fill=tk.BOTH, before=guardar)
 
-    limpiar = tk.Button(frame, text='Limpiar\nCampos')
+    
+
+    def limpiar_campos():
+        window1.text1.set("")
+        window1.text2.set("")
+        window1.text3.set("")
+    limpiar = tk.Button(frame, text='Limpiar\nCampos', command=limpiar_campos)
     limpiar.pack(side=tk.LEFT, expand=True, fill=tk.BOTH)
 
     def close():
@@ -137,7 +144,6 @@ def Window():
     tabla()
 
     root.mainloop()
-
 
 Window()
 con.close()
