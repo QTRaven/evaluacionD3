@@ -75,7 +75,7 @@ def Añadir_libro():
     root.attributes('-disabled', 1)
     window1 = tk.Toplevel()
     window1.title('')
-    window1.geometry('500x90')
+    window1.geometry('600x90')
     frame1 = tk.Frame(window1, width=325)
 
     frame1.pack(side=tk.LEFT, fill=tk.Y)
@@ -99,10 +99,13 @@ def Añadir_libro():
     frame.pack(padx=10, pady=10, side=tk.LEFT, fill=tk.BOTH, expand=True)
 
     guardar = tk.Button(frame, text='Guardar')
-    guardar.pack(side=tk.LEFT, expand=True, fill=tk.BOTH)
+    guardar.pack(side=tk.RIGHT, expand=True, fill=tk.BOTH)
 
     cancelar = tk.Button(frame, text='Cancelar')
-    cancelar.pack(side=tk.RIGHT, expand=True, fill=tk.BOTH)
+    cancelar.pack(side=tk.RIGHT, expand=True, fill=tk.BOTH, before=guardar)
+
+    limpiar = tk.Button(frame, text='Limpiar\nCampos')
+    limpiar.pack(side=tk.LEFT, expand=True, fill=tk.BOTH)
 
     def close():
         root.attributes('-disabled', 0)
