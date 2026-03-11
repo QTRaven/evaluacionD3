@@ -99,20 +99,32 @@ def Añadir_libro():
     frame = tk.Frame(window1, bg='lightblue')
     frame.pack(padx=10, pady=10, side=tk.LEFT, fill=tk.BOTH, expand=True)
 
-    guardar = tk.Button(frame, text='Guardar')
+    def limpiar_campos():
+        text1.delete(0, tk.END)
+        text2.delete(0, tk.END)
+        text3.delete(0, tk.END)
+    
+    def guardar_libro():
+
+        try:
+            datos_libros = [text1.get(), text2.get(), int(text3.get())]
+            if not datos_libros:
+                messagebox.showerror("Error", "Llene los campos")
+            else:
+                messagebox.showinfo("")
+        except ValueError:
+            messagebox.showerror("Error", "digite un numero entero")
+        finally:
+            limpiar_campos()
+                
+    limpiar = tk.Button(frame, text='Limpiar\nCampos', command=limpiar_campos)
+    limpiar.pack(side=tk.LEFT, expand=True, fill=tk.BOTH)
+
+    guardar = tk.Button(frame, text='Guardar', command=guardar_libro)
     guardar.pack(side=tk.RIGHT, expand=True, fill=tk.BOTH)
 
     cancelar = tk.Button(frame, text='Cancelar')
     cancelar.pack(side=tk.RIGHT, expand=True, fill=tk.BOTH, before=guardar)
-
-    
-
-    def limpiar_campos():
-        text1.delete(0, tk.END)
-        window1.text2.set("")
-        window1.text3.set("")
-    limpiar = tk.Button(frame, text='Limpiar\nCampos', command=limpiar_campos)
-    limpiar.pack(side=tk.LEFT, expand=True, fill=tk.BOTH)
 
     def close():
         root.attributes('-disabled', 0)
