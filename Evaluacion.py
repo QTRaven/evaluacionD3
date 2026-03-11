@@ -108,7 +108,7 @@ def Añadir_libro():
     
 
     def limpiar_campos():
-        window1.text1.set("")
+        text1.delete(0, tk.END)
         window1.text2.set("")
         window1.text3.set("")
     limpiar = tk.Button(frame, text='Limpiar\nCampos', command=limpiar_campos)
